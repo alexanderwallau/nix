@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 let
   cfg = config.awallau.gitea-runner;
 in
@@ -48,6 +48,11 @@ in
   config = lib.mkIf cfg.enable {
     # docker executor for the `docker://` labels above; override per host if unused.
     virtualisation.docker.enable = lib.mkDefault true;
+
+    # Trust docker bridge interface traffic
+    # Needed for the docker runner to communicate with the act_runner cache
+    networking.firewall.trustedInterfaces = [ "br-+" ];
+
     # Trickery so that the secret is tied to the display name
     sops.secrets = lib.mapAttrs'
       (_: inst: lib.nameValuePair "gitea-runner-${inst.name}-token" { })
@@ -58,7 +63,59 @@ in
         enable = true;
         inherit (inst) name url labels;
         tokenFile = config.sops.secrets."gitea-runner-${inst.name}-token".path;
+        # Required to avoid docker-in-docker and still be able to build docker
+        # images and for actions that use RUNNER_TOOL_CACHE
+        settings.container = {
+          docker_host = "unix:///var/run/docker.sock";
+          options = "-v act-toolcache:/opt/hostedtoolcache";
+          valid_volumes = [ "act-toolcache" ];
+        };
       })
       cfg.instances;
+
+    # Static user instead of DynamicUser so host-type runners can talk to the
+    # nix daemon and docker socket
+    users.users.gitea-runner = {
+      home = "/var/lib/gitea-runner";
+      useDefaultShell = true;
+      group = "gitea-runner";
+      # Required to interact with nix daemon
+      extraGroups = [
+        "wheel"
+        "docker"
+      ];
+      isSystemUser = true;
+    };
+
+    users.groups.gitea-runner = { };
+
+    systemd.tmpfiles.rules = [
+      "d '/var/lib/gitea-runner' 0770 gitea-runner gitea-runner - -"
+    ]
+    ++ lib.mapAttrsToList (
+      name: _: "d '/var/lib/gitea-runner/${name}' 0770 gitea-runner gitea-runner - -"
+    ) cfg.instances;
+
+    systemd.services = lib.concatMapAttrs (name: _: {
+      "gitea-runner-${name}" = {
+        serviceConfig.DynamicUser = lib.mkForce false;
+        path = with pkgs; [
+          coreutils
+          openssh
+          gnupg
+          bash
+          curl
+          gawk
+          gitMinimal
+          gnused
+          nodejs_22
+          wget
+          cachix
+          jq
+          nix
+          docker_29
+        ];
+      };
+    }) cfg.instances;
   };
 }
