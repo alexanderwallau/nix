@@ -56,7 +56,7 @@
   # Small Role upgrade for the pi
   # Note to self pi4b with 4gigs has apparently not enough power to built custom mongo db package
   services.unifi = {
-    enable = true;
+    enable = false;
     openFirewall = true;
     unifiPackage = pkgs.unifi;
     mongodbPackage = pkgs.mongodb;
@@ -66,6 +66,8 @@
     [
       libraspberrypi
       raspberrypi-eeprom
+      # For Fans
+      argononed
     ];
 
 
