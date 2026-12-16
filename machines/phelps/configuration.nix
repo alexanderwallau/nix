@@ -19,7 +19,6 @@
     #gitlab runner 1
     gitlab-runner = {
       enable = false;
-      dockerImage = "ubuntu:23.10";
     };
 
     gitea-runner = {
