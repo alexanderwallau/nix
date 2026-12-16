@@ -89,6 +89,10 @@
       name = "mayer-1";  
     };
     };
+    gitlab-runner = {
+      enable = true;
+      runners.gitcs = { };
+    };
     # enable hedgedoc
     hedgedoc = {
       enable = true;
@@ -117,7 +121,10 @@
     };
 
     # set up paperless
-    paperless.enable = true;
+    paperless = {
+      enable = true;
+      domain = "archive.alexanderwallau.de";
+    };
     # set up pokecardmaker
     pokecardmaker = {
       enable = false;
