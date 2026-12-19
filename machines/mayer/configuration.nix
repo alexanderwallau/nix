@@ -138,13 +138,8 @@
       enable = true;
       port = 5432;
     };
-    stwb-openmensa = {
-      enable = true;
-      domain = "openmensa.alexanderwallau.de";
-      port = 3571;
-      # The default is set exactly how I want it so no point in changing 
-      # refreshTimes = ...
-    };
+    # all parsers, served at <stwXXX>.om.alexanderwallau.de
+    openmensa.enable = true;
     # enables users which got moved into a seperate file
     user = {
       awallau.enable = true;

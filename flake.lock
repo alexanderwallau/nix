@@ -40,6 +40,24 @@
         "type": "github"
       }
     },
+    "akafoe-openmensa": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1797675525,
+        "narHash": "sha256-rsw0O+AHxaw+RtjKep+gQPPZx6uhe+9oLF6ibKjqGKY=",
+        "owner": "alexanderwallau",
+        "repo": "akafoe-openmensa",
+        "rev": "4687dfea118b6d3f19974799d2a42739742b3550",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alexanderwallau",
+        "repo": "akafoe-openmensa",
+        "type": "github"
+      }
+    },
     "alexanderwallau-keys": {
       "flake": false,
       "locked": {
@@ -301,7 +319,7 @@
     },
     "musnix": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
         "lastModified": 1796172368,
@@ -353,7 +371,7 @@
     },
     "nixos-hardware": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_3"
       },
       "locked": {
         "lastModified": 1797081500,
@@ -371,18 +389,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795911899,
-        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-        "type": "github"
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
       },
       "original": {
-        "owner": "NixOS",
+        "id": "nixpkgs",
         "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "indirect"
       }
     },
     "nixpkgs-lib": {
@@ -402,6 +418,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1795911899,
+        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1796541329,
         "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
         "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
@@ -413,7 +445,7 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
-    "nixpkgs_3": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1796840808,
         "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
@@ -429,13 +461,55 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_5": {
       "locked": {
         "lastModified": 1785090369,
         "narHash": "sha256-JmPsbx37jA7Qga36iij0jsbwV4PVRACnqoVroAt/cAc=",
         "rev": "624af665418d3c65d544145b4d34ad696439570e",
         "type": "tarball",
         "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1042126.624af665418d/nixexprs.tar.xz"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "ref": "nixos-unstable",
+        "type": "indirect"
+      }
+    },
+    "nixpkgs_6": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "ref": "nixos-unstable",
+        "type": "indirect"
+      }
+    },
+    "nixpkgs_7": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "ref": "nixos-unstable",
+        "type": "indirect"
+      }
+    },
+    "nixpkgs_8": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -485,6 +559,7 @@
       "inputs": {
         "adblock-unbound": "adblock-unbound",
         "adblockStevenBlack": "adblockStevenBlack",
+        "akafoe-openmensa": "akafoe-openmensa",
         "alexanderwallau-keys": "alexanderwallau-keys",
         "argononed": "argononed",
         "bonn-mensa": "bonn-mensa",
@@ -494,11 +569,14 @@
         "home-manager": "home-manager",
         "musnix": "musnix",
         "nixos-hardware": "nixos-hardware",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_4",
         "pkgs-by-name-for-flake-parts": "pkgs-by-name-for-flake-parts",
         "plasma-manager": "plasma-manager",
         "shelly-exporter": "shelly-exporter",
         "stwb-openmensa": "stwb-openmensa",
+        "stwe-openmensa": "stwe-openmensa",
+        "stwsg-openmensa": "stwsg-openmensa",
+        "stwwtal-openmensa": "stwwtal-openmensa",
         "vscode-server": "vscode-server"
       }
     },
@@ -546,7 +624,7 @@
     },
     "stwb-openmensa": {
       "inputs": {
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_5"
       },
       "locked": {
         "lastModified": 1785252445,
@@ -559,6 +637,60 @@
       "original": {
         "owner": "alexanderwallau",
         "repo": "stwb-openmensa",
+        "type": "github"
+      }
+    },
+    "stwe-openmensa": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_6"
+      },
+      "locked": {
+        "lastModified": 1797675609,
+        "narHash": "sha256-SVRnKznriNqhJC3rYDhxwYwxzuFA0l6h8Dr5RZhSW4g=",
+        "owner": "alexanderwallau",
+        "repo": "stwe-openmensa",
+        "rev": "4b611656d4d720adfb06fbdd18ec30d2f2100406",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alexanderwallau",
+        "repo": "stwe-openmensa",
+        "type": "github"
+      }
+    },
+    "stwsg-openmensa": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_7"
+      },
+      "locked": {
+        "lastModified": 1797676139,
+        "narHash": "sha256-U2NpzAA21H9vy33XiIWwHpuOyFRplufUSIx4LDHuxH8=",
+        "owner": "alexanderwallau",
+        "repo": "stwsg-openmensa",
+        "rev": "d65ee08fc439f77e8823ca12133d4f607ab9aa60",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alexanderwallau",
+        "repo": "stwsg-openmensa",
+        "type": "github"
+      }
+    },
+    "stwwtal-openmensa": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_8"
+      },
+      "locked": {
+        "lastModified": 1797675186,
+        "narHash": "sha256-cFr0JETFKK5CA+KuEoIRc39VjlgsSmNMUhYVHdFo75Q=",
+        "owner": "alexanderwallau",
+        "repo": "stwwtal-openmensa",
+        "rev": "c9c2915e3f5af9d0cb65495512a0beb6ae9995f1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alexanderwallau",
+        "repo": "stwwtal-openmensa",
         "type": "github"
       }
     },

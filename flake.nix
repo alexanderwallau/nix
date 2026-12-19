@@ -86,9 +86,17 @@
     # A collection of optimization options for realtime audio
     musnix.url = "github:musnix/musnix";
 
-    # An openmensa compatible parser for the Bonner Studierendenwerk
+    # My openmensa parsers
+    # Bonn and sorounding
     stwb-openmensa.url = "github:alexanderwallau/stwb-openmensa";
-
+    # Siegen 
+    stwsg-openmensa.url = "github:alexanderwallau/stwsg-openmensa";
+    # Essen/Duisburg
+    stwe-openmensa.url = "github:alexanderwallau/stwe-openmensa";
+    # Bochum
+    akafoe-openmensa.url = "github:alexanderwallau/akafoe-openmensa";
+    # Wuppertal
+    stwwtal-openmensa.url = "github:alexanderwallau/stwwtal-openmensa";
 
   };
 
