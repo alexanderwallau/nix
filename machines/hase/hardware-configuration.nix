@@ -25,16 +25,18 @@
       device = "/var/lib/swapfile";
       # As per tradition double the RAM
       size = 2 * 1024;
+    }];
     boot.growPartition = true;
     boot = {
       loader = {
         timeout = 10;
         grub = {
-          devices = [ primaryDisk ];
+          devices = ["/dev/vda"];
           efiSupport = true;
           efiInstallAsRemovable = true;
         };
       };
+    
       initrd = {
         availableKernelModules = [
           "virtio_net"
@@ -46,6 +48,7 @@
           "9pnet_virtio"
         ];
         kernelModules = [ "virtio_balloon" "virtio_console" "virtio_rng" ];
-
+      };
+    };
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 }
