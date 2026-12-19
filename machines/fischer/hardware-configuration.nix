@@ -15,8 +15,6 @@
     initrd = {
       availableKernelModules = [ "ehci_pci" "ahci" "usb_storage" "sd_mod" "sdhci_pci" ];
       kernelModules = [ "dm-snapshot" ];
-      # Use systemd-cryptsetup in stage 1 for the LUKS volume declared by disko.
-      systemd.enable = true;
     };
     kernelModules = [ "kvm-intel" ];
     loader = {
