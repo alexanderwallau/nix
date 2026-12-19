@@ -42,6 +42,12 @@
         enableACME = true;
         root = "/var/www/vis.alexanderwallau.de";
       };
+      # Small "selector" for the openmensa parsers
+      "om.alexanderwallau.de" = {
+        addSSL = true;
+        enableACME = true;
+        root = "/var/www/om.alexanderwallau.de";
+      };
     };
   };
 }
