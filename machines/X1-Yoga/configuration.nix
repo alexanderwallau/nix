@@ -68,6 +68,11 @@
     };
   };
 
+  # 3d printing & electronics (packages via home-manager)
+  home-manager.users.awallau.awallau.programs."3d-printing".enable = true;
+  # stlink/openocd permissions for flashing (esp32-c3 etc.)
+  services.udev.packages = [ pkgs.stlink pkgs.openocd ];
+
   # Onedrive
   services.onedrive.enable = true;
 
@@ -84,6 +89,9 @@
     hostName = "X1-Yoga";
     # Monitoring
     firewall.interfaces."Kipchoge".allowedTCPPorts = [ 9100 ];
+    # orca-slicer LAN printer discovery/connection
+    firewall.allowedTCPPorts = [ 322 1880 2021 4711 6000 8883 ];
+    firewall.allowedUDPPorts = [ 1880 2021 5353 6000 ];
     # Fallback ntp service, this one being T-Online
     timeServers = [
       "ptbtime1.ptb.de"

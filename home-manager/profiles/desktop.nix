@@ -82,6 +82,7 @@
     ../modules/swaylock
     ../modules/waybar
     ../modules/tmux
+    ../modules/3d-printing
   ];
   fonts.fontconfig.enable = true;
   services.gnome-keyring = { enable = true; };
