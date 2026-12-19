@@ -42,7 +42,7 @@
       root = {
         # Get UUID from blkid /dev/nvme0n1p6
         device = "/dev/disk/by-uuid/76db6644-dc9b-4d2a-8424-46a343078284";
-        preLVM = true;
+        # preLVM = true;
         allowDiscards = true;
       };
     };
