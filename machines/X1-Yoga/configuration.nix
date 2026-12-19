@@ -59,7 +59,7 @@
       texlive.combined.scheme-full
       virt-manager
       zoom-us
-      zotero
+#     zotero # The day this is not broken does not exist
     ];
   # Virtualisation
   virtualisation = {
