@@ -1,3 +1,5 @@
+{
+# Provision from now on only with disko
 disko.devices.disk.main = {
       type = "disk";
       device = "/dev/vda";
@@ -27,4 +29,5 @@ disko.devices.disk.main = {
           };
         };
       };
-    }
+    };
+}
