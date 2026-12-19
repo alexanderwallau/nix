@@ -57,7 +57,6 @@ in
       systemPackages = with pkgs.gnomeExtensions; [
         appindicator
         wireless-hid
-        workspace-switcher-manager
       ];
     };
 
