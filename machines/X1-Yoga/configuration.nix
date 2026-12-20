@@ -62,12 +62,8 @@
 #     zotero # The day this is not broken does not exist
     ];
   # Virtualisation
-  virtualisation = {
-    vmware.host = {
-      enable = true;
-    };
-  };
-
+  # Was VM Ware, since its broken a switch needs to be made
+  
   # 3d printing & electronics (packages via home-manager)
   home-manager.users.awallau.awallau.programs."3d-printing".enable = true;
   # stlink/openocd permissions for flashing (esp32-c3 etc.)
