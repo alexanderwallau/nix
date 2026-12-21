@@ -10,13 +10,13 @@ steps:
     commands:
       - attic login lounge-rocks https://cache.lounge.rocks $ATTIC_KEY --set-default
 
-  - name: Build X1 Yoga
+  - name: Build X1-Yoga
     image: bash
     commands:
       - nix build '.#nixosConfigurations.X1-Yoga.config.system.build.toplevel' -o 'result-X1-Yoga'
-      - nix path-info --closure-size -h $(readlink -f result-X1-Yoga)
+      - nix path-info --closure-size -h $(readlink -f 'result-X1-Yoga')
 
-  - name: Push X1 Yoga
+  - name: Push X1-Yoga to Attic
     image: bash
     environment:
       ATTIC_KEY:
@@ -24,47 +24,19 @@ steps:
     commands:
       - attic push lounge-rocks:nix-cache 'result-X1-Yoga'
 
-  - name: Build Fischer
+  - name: Build fischer
     image: bash
     commands:
       - nix build '.#nixosConfigurations.fischer.config.system.build.toplevel' -o 'result-fischer'
       - nix path-info --closure-size -h $(readlink -f 'result-fischer')
 
-  - name: Push Fischer
+  - name: Push fischer to Attic
     image: bash
     environment:
       ATTIC_KEY:
         from_secret: attic_key
     commands:
       - attic push lounge-rocks:nix-cache 'result-fischer'
-
-  - name: Build Mayer
-    image: bash
-    commands:
-      - nix build '.#nixosConfigurations.mayer.config.system.build.toplevel' -o 'result-mayer'
-      - nix path-info --closure-size -h $(readlink -f result-mayer)
-
-  - name: Push Mayer
-    image: bash
-    environment:
-      ATTIC_KEY:
-        from_secret: attic_key
-    commands:
-      - attic push lounge-rocks:nix-cache 'result-mayer'
-
-  - name: Build Werth
-    image: bash
-    commands:
-      - nix build '.#nixosConfigurations.werth.config.system.build.toplevel' -o 'result-werth'
-      - nix path-info --closure-size -h $(readlink -f 'result-werth')
-
-  - name: Push Werth
-    image: bash
-    environment:
-      ATTIC_KEY:
-        from_secret: attic_key
-    commands:
-      - attic push lounge-rocks:nix-cache 'result-werth'
 
 depends_on:
   - flake-info

@@ -1,0 +1,78 @@
+labels:
+  backend: local
+  platform: linux/amd64
+steps:
+  - name: Setup Attic
+    image: bash
+    environment:
+      ATTIC_KEY:
+        from_secret: attic_key
+    commands:
+      - attic login lounge-rocks https://cache.lounge.rocks $ATTIC_KEY --set-default
+
+  - name: Build kipchoge
+    image: bash
+    commands:
+      - nix build '.#nixosConfigurations.kipchoge.config.system.build.toplevel' -o 'result-kipchoge'
+      - nix path-info --closure-size -h $(readlink -f 'result-kipchoge')
+
+  - name: Push kipchoge to Attic
+    image: bash
+    environment:
+      ATTIC_KEY:
+        from_secret: attic_key
+    commands:
+      - attic push lounge-rocks:nix-cache 'result-kipchoge'
+
+  - name: Build mayer
+    image: bash
+    commands:
+      - nix build '.#nixosConfigurations.mayer.config.system.build.toplevel' -o 'result-mayer'
+      - nix path-info --closure-size -h $(readlink -f 'result-mayer')
+
+  - name: Push mayer to Attic
+    image: bash
+    environment:
+      ATTIC_KEY:
+        from_secret: attic_key
+    commands:
+      - attic push lounge-rocks:nix-cache 'result-mayer'
+
+  - name: Build werth
+    image: bash
+    commands:
+      - nix build '.#nixosConfigurations.werth.config.system.build.toplevel' -o 'result-werth'
+      - nix path-info --closure-size -h $(readlink -f 'result-werth')
+
+  - name: Push werth to Attic
+    image: bash
+    environment:
+      ATTIC_KEY:
+        from_secret: attic_key
+    commands:
+      - attic push lounge-rocks:nix-cache 'result-werth'
+
+  - name: Build hase
+    image: bash
+    commands:
+      - nix build '.#nixosConfigurations.hase.config.system.build.toplevel' -o 'result-hase'
+      - nix path-info --closure-size -h $(readlink -f 'result-hase')
+
+  - name: Push hase to Attic
+    image: bash
+    environment:
+      ATTIC_KEY:
+        from_secret: attic_key
+    commands:
+      - attic push lounge-rocks:nix-cache 'result-hase'
+
+depends_on:
+  - flake-info
+
+when:
+  event:
+    - manual
+    - push
+  branch:
+    - main
+    - update_flake_lock_action

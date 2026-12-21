@@ -10,20 +10,6 @@ steps:
     commands:
       - attic login lounge-rocks https://cache.lounge.rocks $ATTIC_KEY --set-default
 
-  - name: Build kipchoge
-    image: bash
-    commands:
-      - nix build '.#nixosConfigurations.kipchoge.config.system.build.toplevel' -o 'result-kipchoge'
-      - nix path-info --closure-size -h $(readlink -f 'result-kipchoge')
-
-  - name: Push kipchoge to Attic
-    image: bash
-    environment:
-      ATTIC_KEY:
-        from_secret: attic_key
-    commands:
-      - attic push lounge-rocks:nix-cache 'result-kipchoge'
-
   - name: Build phelps
     image: bash
     commands:
