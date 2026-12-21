@@ -54,7 +54,6 @@ in
         dracula-theme.theme-dracula
         eamodio.gitlens
         file-icons.file-icons
-        github.copilot
         jnoortheen.nix-ide
         mechatroner.rainbow-csv
         ms-python.python
