@@ -55,6 +55,10 @@
     ];
 
   awallau.programs = {
+    ai = {
+      claude.enable = true;
+      codex.enable = true;
+    };
     direnv.enable = true;
     foot.enable = true;
     git.enable = true;
@@ -70,6 +74,7 @@
   # Imports
   imports = [
     ../colorscheme.nix
+    ../modules/ai
     ../modules/direnv
     ../modules/foot
     ../modules/git
