@@ -16,7 +16,6 @@ in
       dotDir = "${config.xdg.configHome}/zsh";
       # Must apparently now be specified otherwise it is only the current shell session
       history.path = "$HOME/.zsh_history";
-      syntaxHighlighting.enable = true;
 
       sessionVariables = { ZDOTDIR = "/home/awallau/.config/zsh"; };
 
@@ -75,7 +74,7 @@ in
         {
           name = "fast-syntax-highlighting";
           file = "fast-syntax-highlighting.plugin.zsh";
-          src = "${pkgs.zsh-fast-syntax-highlighting}/share/zsh/site-functions";
+          src = "${pkgs.zsh-fast-syntax-highlighting}/share/zsh/plugins/fast-syntax-highlighting";
         }
         {
           name = "zsh-nix-shell";
