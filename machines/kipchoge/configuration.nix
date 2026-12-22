@@ -155,6 +155,17 @@
   };
 
   networking = {
+    enableIPv6 = true;
+    interfaces.ens3 = {
+      ipv6.addresses = [{ address = "2a03:4000:5a:ae5:d4a1:17ff:fe77:68e3"; 
+      prefixLength = 128; }];
+    };
+
+    defaultGateway6 = {
+      address = "fe80::1";
+      interface = "ens3";
+    };
+
     firewall.trustedInterfaces = ["wg0" "wg1" ];
     nameservers = [ "1.1.1.1" "1.0.0.1" ];
     # Fallback ntp service, this one being T-Online

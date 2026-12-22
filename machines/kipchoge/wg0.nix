@@ -12,11 +12,11 @@ sops.secrets ={
       privateKeyFile = toString config.sops.secrets."kipchoge-wg0-private-key".path;
 
       postSetup = ''
-        ${pkgs.iptables}/bin/iptables -t nat -A POSTROUTING -s 192.168.69.0/24 -o enp0s6 -j MASQUERADE
+        ${pkgs.iptables}/bin/iptables -t nat -A POSTROUTING -s 192.168.69.0/24  -o ens3 -j MASQUERADE
       '';
 
       postShutdown = ''
-        ${pkgs.iptables}/bin/iptables -t nat -D POSTROUTING -s 192.168.69.0/24 -o enp0s6 -j MASQUERADE
+        ${pkgs.iptables}/bin/iptables -t nat -D POSTROUTING -s 192.168.69.0/24  -o ens3 -j MASQUERADE
       '';
 
       peers = [
