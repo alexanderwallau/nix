@@ -15,10 +15,22 @@ in
 
     services.gitea = {
       enable = true;
+      # ponytail: backport of go-gitea/gitea#40676 (in 28.5.0): the render endpoint fed the
+      # LFS pointer instead of the file to the 3D viewer, so LFS-tracked 3mf/stl failed with
+      # "Cannot find relationship file `rels`". Stops applying once nixpkgs has 28.5.0.
+      package = pkgs.gitea.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ lib.optional (lib.versionOlder old.version "28.5.0") (pkgs.fetchpatch {
+          url = "https://github.com/go-gitea/gitea/commit/c3944c32a1e39b9d2b67d346b153eff279979632.patch";
+          hash = "sha256-NGvnsm6by72RzCZ8fHYWoGliFX+bC4/5O6Vlab2L3b0=";
+        });
+      });
       appName = "Git";
-      database.user = "git";
-      dump.enable = true;
-      dump.interval = "weekly";
+      database = {
+        type = "postgres";
+        name = "git"; # Default is gitea but i also changed the system user
+        user = "git";
+      };
+      
       lfs.enable = true;
       user = "git";
       mailerPasswordFile = "/var/lib/gitea/gitea-mailer-password";
@@ -38,11 +50,25 @@ in
           SMTP_ADDR = "mxe830.netcup.net";
           PORT = 465;
         };
+
+        oauth2_client = {
+          ACCOUNT_LINKING = "login";
+          USERNAME = "preferred_username";
+        };
         service = {
           DISABLE_REGISTRATION = true;
+          # SSO Thingies
+          ENABLE_PASSWORD_SIGNIN_FORM = false;
+          ENABLE_BASIC_AUTHENTICATION = false;
         };
         session = {
           COOKIE_SECURE = true;
+        };
+        # The 3D viewer (3mf, stl, step, ...) is built in, but only renders files up to
+        # this size (default 8 MiB); slicer 3mf files are often bigger.
+        # The file is inlined into the viewer page, so don't go much higher.
+        ui = {
+          MAX_DISPLAY_FILE_SIZE = 32 * 1024 * 1024;
         };
         "repository" = {
           ENABLE_PUSH_CREATE_USER = true;
