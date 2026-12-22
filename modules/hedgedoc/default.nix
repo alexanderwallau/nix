@@ -13,22 +13,21 @@ in {
   };
   config = mkIf cfg.enable {
 
-    sops.secrets = {
-      "hedgedoc-oidc-secret" = { 
-        # For reasons this needs to be very explicitly set, using clan would make this more elegrant
-        # I digress
-        owner = config.systemd.services.hedgedoc.serviceConfig.User;
-      };
+    sops.secrets."hedgedoc-oidc-secret" = { };
+    # the module envsubsts $OIDC_SECRET into the config from this file (read by systemd as root)
+    sops.templates."hedgedoc.env" = {
+      content = "OIDC_SECRET=${config.sops.placeholder."hedgedoc-oidc-secret"}";
+      restartUnits = [ "hedgedoc.service" ];
     };
     
     services = {
       hedgedoc = {
         enable = true;
+        environmentFile = config.sops.templates."hedgedoc.env".path;
         settings = {
           domain = "${cfg.domain}";
           host = "127.0.0.1";
           port = 3400;
-          environmentFile = config.sops.secrets."hedgedoc-oidc-secret".path;
 
           protocolUseSSL = true;
           useSSL = false;
@@ -50,7 +49,7 @@ in {
         email = false;
         oauth2 = {
           baseUrl = "https://sso.alexanderwallau.de";
-          providerName = "AlexanderWallau.de";
+          providerName = "alexanderwallau.de";
           clientID = "hedgedoc";
           # This gets replacesd at runtime or so
           clientSecret = "$OIDC_SECRET";
@@ -92,11 +91,5 @@ in {
       ensureDatabases = [ "hedgedoc" ];
     };
   };
-
-  systemd.services= {
-    hedgedoc.preStart = lib.mkBefore ''
-      export OIDC_SECRET="$(cat ${config.sops.secrets."hedgedoc-oidc-secret".path})"
-      '';
-    };
 };
 }

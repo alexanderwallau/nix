@@ -8,7 +8,7 @@ let
         provider_id = "keycloak";
         name = "AlexanderWallau.de";
         client_id = "paperless";
-        # secret = config.sops.placeholder."paperless-oidc-client-secret";
+        secret = config.sops.placeholder."paperless-oidc-client-secret";
         settings = {
           server_url = "https://sso.alexanderwallau.de/realms/alexanderwallau/.well-known/openid-configuration";
           token_auth_method = "client_secret_basic";
