@@ -130,6 +130,10 @@
       enable = false;
       domain = "pcm.alexanderwallau.de";
     };
+    privatebin = {
+      enable = true;
+      domain = "pb.alexanderwallau.de";
+    };
 
     # set up ssh server
     openssh.enable = true;
