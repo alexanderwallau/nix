@@ -76,7 +76,6 @@
       enable = true;
       defaultUser = "awallau";
       passwordFile = "/var/src/secret/freshrss";
-      passwordFilePostgres = "/var/src/secret/freshrss-postgres";
       domain = "rss.alexanderwallau.de";
     };
     #enable gitea
@@ -115,20 +114,10 @@
     nginx.enable = true;
     # set up general nix stuff
     nix-common.enable = true;
-    onlyoffice = {
-      enable = false;
-      domain = "onlyoffice.alexanderwallau.de";
-    };
-
     # set up paperless
     paperless = {
       enable = true;
       domain = "archive.alexanderwallau.de";
-    };
-    # set up pokecardmaker
-    pokecardmaker = {
-      enable = false;
-      domain = "pcm.alexanderwallau.de";
     };
     privatebin = {
       enable = true;

@@ -20,15 +20,6 @@ in
       example = "/run/secrets/freshrss";
     };
 
-    passwordFilePostgres = mkOption {
-      type = types.path;
-      description = "Password for the Postgresdb for FreshRSS.
-                    Keep in mind postgres has an alternative idea of a password file
-                    https://www.postgresql.org/docs/current/libpq-pgpass.html
-                    hostname:port:database:username:password";
-      example = "/run/secrets/freshrssdb";
-
-    };
 
     language = mkOption {
       type = types.str;
@@ -54,7 +45,8 @@ config = lib.mkIf cfg.enable {
         baseUrl = "https://${cfg.domain}";
 
         database = {
-          host = "127.0.0.1";
+          # unix socket + peer auth: the freshrss system user logs in as the freshrss role,
+          host = "/run/postgresql";
           type = "pgsql";
           name = "freshrss";
           user = "freshrss";
