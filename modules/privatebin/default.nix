@@ -7,7 +7,7 @@ in
     enable = lib.mkEnableOption "PrivateBin pastebin";
     domain = lib.mkOption {
       type = lib.types.str;
-      example = "bin.example.com";
+      example = "pri.vate.bin";
       description = "Domain PrivateBin is served at.";
     };
   };
