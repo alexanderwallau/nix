@@ -113,7 +113,7 @@
     };
     monitoring = {
       grafana = {
-        enable = false;
+        enable = true;
         nginx = true;
       };
       prometheus.enable = false;
