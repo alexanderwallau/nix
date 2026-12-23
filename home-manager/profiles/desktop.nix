@@ -99,6 +99,9 @@
   # tells you the package that provides a command
   programs.command-not-found.enable = true;
 
+  # h <name|owner/repo|url>: cd into (or clone to) ~/code/<domain>/<path>
+  programs.zsh.initContent = ''eval "$(${lib.getExe pkgs.h} --setup ~/repos)"'';
+
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 
