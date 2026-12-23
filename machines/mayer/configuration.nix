@@ -52,7 +52,7 @@
           port = "3134";
         };
         solidtime = {
-          enable = true;
+          enable = false;
           domain = "solidtime.alexanderwallau.de";
           dataDir = "/var/lib/solidtime";
           secretFile = "/var/src/secret/solidtime";
@@ -105,10 +105,15 @@
     # set up language and timezone
     locales.enable = true;
     
+    # TODO drop once the backup is imported into norish
     mealie = {
       enable = true;
       domain = "mealie.alexanderwallau.de";
       port = 13380;
+    };
+    norish = {
+      enable = true;
+      domain = "rezepte.alexanderwallau.de";
     };
     metrics = { node = { enable = true; flake = true; }; };
     nginx.enable = true;
