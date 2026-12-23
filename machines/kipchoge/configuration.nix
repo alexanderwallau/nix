@@ -42,6 +42,12 @@
       };
     };
     docker.enable = true;
+    # garage for s3
+    garage = {
+      enable = true;
+      domain = "s3.alexanderwallau.de";
+      adminDomain = "garage.s3.alexanderwallau.de";
+      };
     gotify = {
       enable = true;
       domain = "ntfy.alexanderwallau.de";
@@ -55,11 +61,6 @@
     };
     # set up language and timezone
     locales.enable = true;
-    # minio for s3
-    minio = {
-      enable = false;
-      domain = "s3.alexanderwallau.de";
-    };
     metrics = {
       node = {
         enable = true;
