@@ -37,7 +37,7 @@ in
           };
           labels = mkOption {
             type = types.listOf types.str;
-            default = [ "ubuntu-latest:docker://node:20-bookworm" ];
+            default = [ "ubuntu-latest:docker://ubuntu:resolute"  "debian-latest:docker://node:20-bookworm"  ];
             description = "Runner labels / executor mapping.";
           };
         };
