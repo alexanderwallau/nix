@@ -11,7 +11,7 @@ in
       freecad
       kicad
       orca-slicer
-      platformio
+     # platformio
       stlink
     ];
   };

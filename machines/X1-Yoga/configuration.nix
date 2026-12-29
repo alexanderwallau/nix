@@ -52,7 +52,7 @@
   environment.systemPackages = with pkgs;
     [
       _1password-gui
-      anki
+     # anki
       bolt
       fprintd
       musescore
