@@ -69,7 +69,10 @@
   };
 
   
+  services.resolved.settings.Resolve.DNSOverTLS = true;
+
   networking = {
+    nameservers = [ "192.168.69.1#sso.alexanderwallau.de" "9.9.9.9#dns.quad9.net" "149.112.112.112#dns.quad9.net" ];
     # WPA-Supplicant despite us network managering  this thing 
     wireless.enable = true;
     interfaces = {
@@ -78,7 +81,6 @@
         wakeOnLan.enable = true;
       };
     };
-    nameservers = [ "192.168.69.1" "1.0.0.1" ];
     networkmanager = {
       enable = true;
     };

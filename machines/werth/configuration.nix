@@ -64,7 +64,10 @@
   };
 
 
+  services.resolved.settings.Resolve.DNSOverTLS = true;
+
   networking = {
+    nameservers = [ "192.168.69.1#sso.alexanderwallau.de" "9.9.9.9#dns.quad9.net" "149.112.112.112#dns.quad9.net" ];
     enableIPv6 = true;
     dhcpcd.IPv6rs = true;
     interfaces."enp1s0" = {
@@ -79,7 +82,6 @@
       trustedInterfaces = ["wg0" ];
       };
       # Nameserver across the atlantic may yield somewhat meh performance
-    nameservers = [ "192.168.69.1" "1.1.1.1" ];
 
     # Fallback ntp service, this one being not T-Online since us east coast xDD
     timeServers = [

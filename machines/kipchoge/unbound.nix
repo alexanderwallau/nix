@@ -20,6 +20,9 @@ let
 
   };
 
+  # DoT for the wg peers reuses this cert, may or may not be smart, who knows
+  certDir = config.security.acme.certs."sso.alexanderwallau.de".directory;
+
   dns-overwrites-config = builtins.toFile "dns-overwrites.conf" (''
     # DNS overwrites
   '' + concatStringsSep "\n"
@@ -31,17 +34,23 @@ in
 
     networking.firewall.interfaces = {
       "wg0" = {
-        allowedTCPPorts = [ 53 ];
+        allowedTCPPorts = [ 53 853 ];
         allowedUDPPorts = [ 53 ];
       };
       "wg1" = {
-        allowedTCPPorts = [ 53 ];
+        allowedTCPPorts = [ 53 853 ];
         allowedUDPPorts = [ 53 ];
       };
     };
 
+    # acme certs are group nginx
+    systemd.services.unbound.serviceConfig.SupplementaryGroups = [ "nginx" ];
+    # unbound reads its TLS cert only at start, a HUP reload keeps the old one
+    security.acme.certs."sso.alexanderwallau.de".postRun = "systemctl --no-block restart unbound.service";
+
     services.unbound = {
       enable = true;
+      resolveLocalQueries = false;
       settings = {
 
         server = {
@@ -53,8 +62,13 @@ in
             "127.0.0.1"
             "192.168.69.1"
             "192.168.178.201"
+            "192.168.69.1@853"
+            "192.168.178.201@853"
             "::1"
           ];
+          tls-port = 853;
+          tls-service-key = "${certDir}/key.pem";
+          tls-service-pem = "${certDir}/fullchain.pem";
           access-control = [
             "127.0.0.0/8 allow"
             "192.168.0.0/16 allow"
@@ -82,8 +96,10 @@ in
           {
             name = ".";
             forward-addr = [
-              "1.1.1.1@853#cloudflare-dns.com"
-              "1.0.0.1@853#cloudflare-dns.com"
+              "9.9.9.9@853#dns.quad9.net"
+              "149.112.112.112@853#dns.quad9.net"
+              "2620:fe::fe@853#dns.quad9.net"
+              "2620:fe::9@853#dns.quad9.net"
             ];
             forward-tls-upstream = "yes";
           }

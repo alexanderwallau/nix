@@ -150,9 +150,11 @@
   # Build arm images
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
-  # lol
+
+  services.resolved.settings.Resolve.DNSOverTLS = true;
 
   networking = {
+    nameservers = [ "192.168.69.1#sso.alexanderwallau.de" "9.9.9.9#dns.quad9.net" "149.112.112.112#dns.quad9.net" ];
     enableIPv6 = true;
     dhcpcd.IPv6rs = true;
     interfaces.ens3 = {
@@ -169,7 +171,6 @@
       # Means wg0 is completly open which in this case is fine 
       trustedInterfaces = ["wg0" "docker0" ];
       };
-    nameservers = [ "192.168.69.1" "1.1.1.1" ];
 
     # Fallback ntp service, this one being T-Online
     timeServers = [

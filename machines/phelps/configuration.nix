@@ -61,12 +61,14 @@
     man.enable = false;
   };
 
+  services.resolved.settings.Resolve.DNSOverTLS = true;
+
   networking = {
+    nameservers = [ "192.168.69.1#sso.alexanderwallau.de" "9.9.9.9#dns.quad9.net" "149.112.112.112#dns.quad9.net" ];
     firewall = {
       allowedTCPPorts = [ 443 80 ];
       trustedInterfaces = [ "wg0" ];
     };
-    nameservers = [ "192.168.69.1" "1.1.1.1" ];
     timeServers = [
       "ptbtime1.ptb.de"
       "ptbtime2.ptb.de"
