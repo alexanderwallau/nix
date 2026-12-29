@@ -38,8 +38,12 @@ in {
           allowAnonymousUploads = true;
           allowFreeUrl = true;
           requireFreeURLAuthentication = true;
-        
+          allowPDFExport = true;
           defaultPermissions = "limited";
+          sessionLife = 3 * 24 * 60 * 60 * 1000; # 3d
+
+          externalLinkWarning = false; # WE trust our links
+          
 
           db = {
           dialect = "postgres";
