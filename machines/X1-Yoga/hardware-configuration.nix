@@ -86,7 +86,7 @@
      enableRedistributableFirmware = true;
      cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
      # Finally NFC 
-     nfc-nfci.enable = true;
+     nfc-nci.enable = true;
     };
 
   # Fingerprint service options
