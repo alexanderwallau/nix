@@ -81,11 +81,13 @@
   #   "i810"
   # ];
 
-  # enable all the firmware with a license allowing redistribution
-  hardware.enableRedistributableFirmware = true;
 
-
-  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware ={
+     enableRedistributableFirmware = true;
+     cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+     # Finally NFC 
+     nfc-nfci.enable = true;
+    };
 
   # Fingerprint service options
   services.fprintd.enable = true;
